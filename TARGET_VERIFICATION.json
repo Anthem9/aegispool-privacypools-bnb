@@ -1,0 +1,187 @@
+{
+  "sprint": "cash_sprint_14",
+  "verifiedAtUtc": "2026-12-27T08:02:00Z",
+  "executionMode": "MODE_B_AUTOMATIC_FALLBACK",
+  "modeASummary": {
+    "qualifyingLiveZeroFeeAuditContestsCount": 0,
+    "thresholdCriteria": {
+      "submissionFeeUsd": 0,
+      "minCashPoolUsd": 10000,
+      "minTimeToCloseHours": 24,
+      "whiteBoxLocalVerifiable": true,
+      "excludedTargets": [
+        "HackenProof Beldex Audit Contest (already submitted 4 findings in prior sprint)"
+      ]
+    },
+    "platformsVerified": [
+      {
+        "platform": "Cyfrin CodeHawks",
+        "url": "https://codehawks.cyfrin.io/contests",
+        "checkMethod": "Direct HTTP probe + GitHub API (github.com/orgs/CodeHawks-Contests/repos) + live web search",
+        "httpStatus": 429,
+        "liveStatus": "0 qualifying open contests detected; web endpoint enforces HTTP 429 bot-protection rate-limit (Astro/Cloudflare WAF); official CodeHawks-Contests GitHub org shows 0 new contest repositories since 2026-07-bc-confidence-pools (created 2026-07-02T05:32:46Z).",
+        "qualifyingOpenContests": 0
+      },
+      {
+        "platform": "AuditOne",
+        "url": "https://app.auditone.io/ & https://www.auditone.io/",
+        "checkMethod": "Direct HTTP GET of app.auditone.io (9,409 bytes) and www.auditone.io (100,909 bytes)",
+        "httpStatus": 200,
+        "liveStatus": "Platform pivoted to 'AuditOne - TIC Operating System' (login-gated certification body, auditor, and client workspaces: Cockpit TIC OS, Auditor, Client). 0 public open security audit contests.",
+        "qualifyingOpenContests": 0
+      },
+      {
+        "platform": "Sherlock",
+        "url": "https://audits.sherlock.xyz/contests & https://mainnet-contest.sherlock.xyz/contests",
+        "checkMethod": "Live JSON API queries (?status=RUNNING, ?status=CREATED, ?per_page=100) + GitHub sherlock-audit org check",
+        "httpStatus": 200,
+        "liveStatus": "API returned total=0 for status=RUNNING and total=0 for status=CREATED (items: []). Most recent finished contest is #1279 Metric ($121,000 pool, ended 2026-07-27T15:00:00Z).",
+        "qualifyingOpenContests": 0
+      },
+      {
+        "platform": "Cantina",
+        "url": "https://cantina.xyz/competitions & https://cantina.xyz/api/v0/competitions",
+        "checkMethod": "Full live JSON API dump (146 total competitions)",
+        "httpStatus": 200,
+        "liveStatus": "All 146 competitions have status in {'complete', 'escalations_ended'}. 0 live, active, or upcoming competitions. Most recent competition is 'Morpho Midnight Adapter' (ended 2026-12-03T12:40:00Z).",
+        "qualifyingOpenContests": 0
+      },
+      {
+        "platform": "Immunefi",
+        "url": "https://immunefi.com/audit-competitions/ & https://immunefi.com/public-api/bounties.json",
+        "checkMethod": "Live HTML + public-api/bounties.json dump (216 total entries, 73 competition/boost records)",
+        "httpStatus": 200,
+        "liveStatus": "0 open audit competitions on 2026-12-27. Most recent competitions closed 7 days prior: 'Audit Comp | Polyester' ($25,000, ended 2026-12-20T23:00:00Z), 'Audit Comp | Intmax V3' ($21,000, ended 2026-12-20T23:00:00Z), and 'Audit Comp | Base Everest' ($250,000, ended 2026-12-03T23:59:00Z).",
+        "qualifyingOpenContests": 0
+      },
+      {
+        "platform": "HackenProof",
+        "url": "https://hackenproof.com/programs?type=audit_contest",
+        "checkMethod": "Direct HTTP probe (HTTP 200 initial HTML + Nuxt payload probe, followed by WAF 403/timeout) + live web search verification of Dec 2026 programs",
+        "httpStatus": "200/403 (WAF rate-limited)",
+        "liveStatus": "3 active Dec 2026 programs verified, 0 qualifying: (1) Beldex Audit Contest ($40k, Dec 9-30, 2026) EXCLUDED per prompt (4 findings already submitted); (2) ZPZcoin SC DualDefense Audit ($4,500, Dec 23 - Jan 13, 2027) BELOW $10,000 minimum threshold; (3) Hsuite Web DualDefense Audit (up to $10k, Dec 9-30, 2026) EXCLUDED as black-box live testnet web/API pentest (*.testnet.hsuite.network), not a locally verifiable white-box source codebase.",
+        "qualifyingOpenContests": 0
+      }
+    ]
+  },
+  "modeBSelectedTarget": {
+    "platform": "HackQuest",
+    "hackathonName": "BNB Privacy Hackathon",
+    "hackathonAlias": "BNB-Privacy-Hackathon",
+    "hackathonId": "84351643-c453-409b-a5f6-3fcc035cfaa8",
+    "hackathonUrl": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+    "trackId": 2729,
+    "exactTrackName": "Privacy Pools — Private Payments, Swaps, and Yield",
+    "prizePoolUsd": 2500,
+    "currency": "USD",
+    "submissionOpenUtc": "2026-12-15T12:00:00.000Z",
+    "submissionCloseUtc": "2027-01-15T23:59:00.000Z",
+    "onlineOnly": true,
+    "globalEligible": true,
+    "soloEligible": true,
+    "mandatorySpendUsd": 0,
+    "verbatimRequirement": "Use the Privacy Pools v2 TypeScript SDK for at least one core operation: deposit, transfer, withdrawal, swap, or yield. Demonstrate the private flow on BNB Chain mainnet or testnet.",
+    "verbatimJudgingCriteria": [
+      { "criterion": "Real-world usefulness", "weightPct": 30 },
+      { "criterion": "Use of v2 features", "weightPct": 25 },
+      { "criterion": "User experience", "weightPct": 20 },
+      { "criterion": "Privacy design", "weightPct": 15 },
+      { "criterion": "Technical execution", "weightPct": 10 }
+    ],
+    "requiredHackQuestLinks": [
+      "Project codebase",
+      "App website",
+      "X post introducing the product",
+      "Video pitch"
+    ],
+    "priorEntriesExcludedZeroOverlap": [
+      "VeilBNB",
+      "CloakIntent",
+      "CipherClear",
+      "SealSlip",
+      "GhostCurve",
+      "UmbraPool"
+    ],
+    "selectedProjectName": "AegisPool — Compliant Shielded Treasury, ERC-5564 Payroll Split, Relay Swaps & Yield Workbench for 0xbow Privacy Pools v2 on BNB Chain",
+    "officialSdkPackage": "@0xbow/privacy-pools-v2-sdk@1.1.0",
+    "officialMonorepo": "https://github.com/0xbow-io/privacy-pools-v2-monorepo"
+  },
+  "liveBscMainnetPrivacyPoolsV2Telemetry": {
+    "rpcEndpoint": "https://bsc-rpc.publicnode.com",
+    "chainId": 56,
+    "verifiedBlockNumber": 141756663,
+    "contracts": {
+      "poolVault": {
+        "proxy": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+        "proxyBytecodeBytes": 141,
+        "eip1967Implementation": "0x5f89cd5c3610c2ad870b1b33126d209fecdb69c7",
+        "implementationBytecodeBytes": 16710,
+        "paused": false,
+        "maxStateTreeSize": 4194304,
+        "nativeBnbBalanceWei": "1045896976686301329",
+        "nativeBnbBalanceFormatted": "1.045896976686301329 BNB",
+        "wiredAspRegistry": "0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
+        "wiredKeystore": "0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
+        "wiredDepositVerifier": "0x60969D067270ea8538aE83344d941a57e30E11C9",
+        "wiredRagequitVerifier": "0x7c6c7734F1469A5274b8AE4460168e11270559d0"
+      },
+      "entrypoint": {
+        "proxy": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+        "proxyBytecodeBytes": 141,
+        "eip1967Implementation": "0xce641ed02c54b074be5d04ce345d1cedeaaf39ed",
+        "implementationBytecodeBytes": 6893,
+        "wiredPoolVault": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+        "bnbConfig": {
+          "asset": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "enabled": true,
+          "minAmountWei": "20000000000000000",
+          "minAmountBnb": "0.02",
+          "vettingFeeBps": 0
+        },
+        "fdusdConfig": {
+          "asset": "0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",
+          "enabled": true,
+          "minAmountWei": "10000000000000000000",
+          "minAmountFdusd": "10.0",
+          "vettingFeeBps": 0
+        },
+        "usdtDirectConfig": {
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "enabled": false,
+          "minAmountWei": "10000000000000000000",
+          "note": "Direct USDT disabled on Entrypoint; routed via yield-bearing ppUSDT PPYieldTokenZap"
+        }
+      },
+      "aspRegistry": {
+        "proxy": "0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
+        "proxyBytecodeBytes": 141,
+        "eip1967Implementation": "0x046991310b099e86af239d3a4f3ab3e196f24ec7",
+        "implementationBytecodeBytes": 4664,
+        "latestASPRoot": "14331924461648209772891811220505877190860731420127285764137568122936434448951",
+        "latestIPFSCIDHex": "0x626166796265696376756d63677235343662336174786f74356a716b7678756279737a77653763747368726b7a667a72677673676532667a656575",
+        "latestIPFSCIDDecoded": "bafybeicvumcgr546b3atxot5jqkvxubyszwe7ctshrkzfzrgvsge2fzeeu"
+      },
+      "keystore": {
+        "proxy": "0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
+        "proxyBytecodeBytes": 141,
+        "eip1967Implementation": "0x7b915008ffa267271e9e328430fe328ea02c5f04",
+        "implementationBytecodeBytes": 11383,
+        "currentRoot": "12358572987155404988942398850118673123857326031405272596944284622866778644946",
+        "keystoreRootLivenessSeconds": 1200,
+        "maxKeystoreTreeSize": 262144
+      },
+      "accessRouter": {
+        "address": "0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
+        "bytecodeBytes": 1346
+      },
+      "privacyPoolRelay": {
+        "address": "0x01a8Fa4dbb60187aD8d3c3d08E7Fb8C14198A461",
+        "bytecodeBytes": 6697
+      },
+      "relaySwaps": {
+        "address": "0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8",
+        "bytecodeBytes": 17152
+      }
+    }
+  }
+}

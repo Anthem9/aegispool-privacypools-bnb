@@ -1,0 +1,52 @@
+================================================================
+AegisPool Full-Stack Verification Suite (Zero Spend / Zero Keys)
+Timestamp (UTC): 2026-12-27T08:09:25Z
+================================================================
+
+[1/4] Foundry Solidity Unit, Fuzz (128 runs) & Live BSC Mainnet Fork Tests
+No files changed, compilation skipped
+
+Ran 8 tests for test/AegisPoolWorkbench.t.sol:AegisPoolWorkbenchTest
+[PASS] testComplianceReceiptAndPrivate1x3PayrollSplit() (gas: 1776439)
+[PASS] testFuzzValueConservationOnSplit(uint96,uint16) (runs: 128, μ: 1005761, ~: 1005766)
+[PASS] testNonCustodialRagequitBypassesASPExclusion() (gas: 469521)
+[PASS] testPrivateRelaySwapWithSlippageProtection() (gas: 691238)
+[PASS] testShieldedDepositEnforcesMinAmountAndUpdatesLeanIMT() (gas: 698306)
+[PASS] testShieldedYieldAccrualAndUnlinkableRedemption() (gas: 637605)
+[PASS] testSplitRejectsValueInflationAndRelayFeeOverCap() (gas: 621139)
+[PASS] testSyncLiveASPSnapshotAndTelemetry() (gas: 214461)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 23.92ms (28.01ms CPU time)
+
+Ran 2 tests for test/BscMainnetFork.t.sol:BscMainnetForkTest
+[PASS] testForkLiveBscPrivacyPoolsV2DeploymentWiring() (gas: 81721)
+[PASS] testForkSyncLiveBscASPRootAndShieldDeposit() (gas: 594262)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.70s (1.31ms CPU time)
+
+Ran 2 test suites in 2.70s (2.73s CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)
+
+[2/4] TypeScript Strict Typecheck (sdk/tsconfig.json)
+
+[3/4] Official @0xbow/privacy-pools-v2-sdk@1.1.0 Cryptographic + Live BSC Mainnet RPC Tests
+
+> aegispool-bsc-sdk@1.0.0 test
+> tsx --test test/aegispool.test.ts
+
+✔ 1. Official 0xbow v2 Poseidon & NoteComputationService produce valid BN254 UTXO notes (214.265583ms)
+✔ 2. Official 0xbow v2 MerkleService builds & verifies Poseidon LeanIMT ASP inclusion proofs (185.664292ms)
+✔ 3. Official 0xbow v2 Stealth (ERC-5564) + BatchFee + EvmPayoutRoutingCodec private payroll split (236.104083ms)
+✔ 4. Live read-only BSC Mainnet RPC verification of 0xbow Privacy Pools v2 deployment ($0 spend) (12289.816791ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14505.852583
+
+[4/4] Zero-CDN Interactive Web Workbench Verification (docs/index.html)
+PASS: docs/index.html zero-CDN verified (46003 bytes, 0 external links, valid JS syntax, all 5 tabs present, X post = 211/230 chars).
+
+================================================================
+ALL 4 VERIFICATION LAYERS PASSED (100% GREEN)
+================================================================
